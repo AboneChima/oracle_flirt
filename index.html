@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hey Ijeoma... 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #f8e8d8 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 500px;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .intro-text {
+            font-size: 2.5rem;
+            font-weight: 500;
+            color: #8b5a6b;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .intro-question {
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: #a67c8a;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .main-question {
+            font-size: 2rem;
+            font-weight: 500;
+            color: #8b5a6b;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(30px);
+            display: none;
+        }
+
+        .buttons-container {
+            display: none;
+            flex-direction: row;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            min-width: 180px;
+            max-width: 220px;
+            flex-shrink: 0;
+            margin: 0 5px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: #8b5a6b;
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 154, 158, 0.4);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: #8b5a6b;
+            transition: all 0.2s ease;
+        }
+
+        .btn-no:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(252, 182, 159, 0.4);
+        }
+
+        .btn-no.moving {
+            position: fixed !important;
+            z-index: 1000 !important;
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+        .final-message {
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: #8b5a6b;
+            opacity: 0;
+            transform: translateY(30px);
+            display: none;
+            line-height: 1.4;
+        }
+
+        .progress-container {
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(20px);
+            display: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(139, 90, 107, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            border-radius: 10px;
+            transition: width 0.8s ease;
+            width: 0%;
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            color: #a67c8a;
+            text-align: center;
+        }
+
+        .question-container {
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .whatsapp-container {
+            margin-top: 30px;
+            opacity: 0;
+            transform: translateY(20px);
+            display: none;
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .popup-message {
+            position: fixed;
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%) scale(0.8);
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            z-index: 1001;
+            box-shadow: 0 8px 25px rgba(255, 154, 158, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            animation: popupBounce 0.6s ease forwards;
+            max-width: 85%;
+            text-align: center;
+            font-size: 1rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .popup-sad {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+            top: 25%;
+        }
+
+        @keyframes popupBounce {
+            0% {
+                opacity: 0;
+                transform: translateX(-50%) scale(0.5) translateY(-20px);
+            }
+            50% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1.1) translateY(0px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1) translateY(0px);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        @keyframes heartbreak {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.8); }
+            100% { transform: scale(1); }
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff9a9e;
+            font-size: 1.5rem;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ff9a9e;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes typewriter {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) scale(1.2);
+            }
+        }
+
+        @keyframes confettiFall {
+            0% {
+                opacity: 1;
+                transform: translateY(-20px) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .typing-effect {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid #8b5a6b;
+            animation: typewriter 2s steps(20) forwards;
+        }
+
+        .typing-effect.no-cursor {
+            border-right: none;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .intro-text {
+                font-size: 2rem;
+            }
+            
+            .main-question {
+                font-size: 1.6rem;
+            }
+            
+            .final-message {
+                font-size: 1.4rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+                min-width: 150px;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            
+            .popup-message {
+                top: 10%;
+                max-width: 95%;
+                font-size: 0.9rem;
+                padding: 12px 20px;
+                white-space: normal;
+            }
+            
+            .popup-sad {
+                top: 20%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 15px;
+            }
+            
+            .intro-text {
+                font-size: 1.8rem;
+            }
+            
+            .intro-question {
+                font-size: 1.2rem;
+            }
+            
+            .main-question {
+                font-size: 1.4rem;
+            }
+            
+            .final-message {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="intro-text" id="introText">Hey Ijeoma...</div>
+        <div class="intro-question" id="introQuestion">Got a quick question for you 😌</div>
+        
+        <div class="progress-container" id="progressContainer">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">Question 1 of 5</div>
+        </div>
+        
+        <div class="question-container">
+            <div class="main-question" id="mainQuestion">Do you secretly like me... even a little? 👀</div>
+        </div>
+        
+        <div class="buttons-container" id="buttonsContainer">
+            <button class="btn btn-yes" id="yesBtn">✅ Yes</button>
+            <button class="btn btn-no" id="noBtn">❌ Nope</button>
+        </div>
+        
+        <div class="final-message" id="finalMessage">
+            Knew it 😎<br>Don't worry, your secret's safe with me 😉
+        </div>
+        
+        <div class="whatsapp-container" id="whatsappContainer">
+            <a href="https://wa.me/qr/OOOSDUYABKJEK1?text=Hey%20there!%20I%20just%20answered%20all%20your%20questions%20%F0%9F%98%89%20What%27s%20next%3F%20%F0%9F%98%98" 
+               class="whatsapp-btn" id="whatsappBtn" target="_blank">
+                💬 Continue our chat on WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <script>
+        class FlirtyApp {
+            constructor() {
+                this.introText = document.getElementById('introText');
+                this.introQuestion = document.getElementById('introQuestion');
+                this.progressContainer = document.getElementById('progressContainer');
+                this.progressFill = document.getElementById('progressFill');
+                this.progressText = document.getElementById('progressText');
+                this.mainQuestion = document.getElementById('mainQuestion');
+                this.buttonsContainer = document.getElementById('buttonsContainer');
+                this.yesBtn = document.getElementById('yesBtn');
+                this.noBtn = document.getElementById('noBtn');
+                this.finalMessage = document.getElementById('finalMessage');
+                
+                this.currentQuestionIndex = 0;
+                this.questions = [
+                    "Do you secretly like me... even a little? 👀",
+                    "Have you ever thought about us... together? 😏",
+                    "Do I make you smile when you see my messages? 😊",
+                    "Would you go on a cute date with me? 🥰",
+                    "Do you think we'd make a good couple? 💕"
+                ];
+                
+                this.yesResponses = [
+                    "I knew it! 😌",
+                    "That's so sweet! 💕",
+                    "Aww, really? 🥰",
+                    "Yes! I'd love that! 😍",
+                    "We totally would! 💖"
+                ];
+                
+                this.noResponses = [
+                    "Ouch... that really stings 💔😢",
+                    "Are you absolutely sure about that? 🥺💭",
+                    "My heart just cracked a little... 😢💔",
+                    "But we could be so good together! 😭✨",
+                    "I'm not giving up on us that easily! 💪❤️",
+                    "That 'no' felt personal... 😔💔",
+                    "Fine, but I'm still hoping! 🤞💕",
+                    "You're breaking my digital heart! 😭💻"
+                ];
+                
+                this.hoverMessages = [
+                    "Hmm, thinking about it? 🤔💭",
+                    "I can see you're tempted... 😏✨",
+                    "Your cursor is hovering... just like my heart! 💕",
+                    "Don't be shy, I don't bite... much 😉",
+                    "That little pause tells me everything 👀💖",
+                    "Come on, we both know the answer 😘",
+                    "Your heart is saying yes, isn't it? 💓",
+                    "I promise I'm worth the yes! 🥰",
+                    "Still thinking? I'll wait... 😌⏰",
+                    "One tiny click won't hurt 🙏✨"
+                ];
+                
+                this.noButtonMoveCount = 0;
+                this.noButtonMoved = false;
+                this.whatsappContainer = document.getElementById('whatsappContainer');
+                
+                this.init();
+            }
+
+            init() {
+                this.startIntroSequence();
+                this.setupButtonEvents();
+            }
+
+            startIntroSequence() {
+                // Show first text with typing effect
+                setTimeout(() => {
+                    this.introText.classList.add('typing-effect');
+                    this.introText.style.animation = 'fadeInUp 0.5s ease forwards, typewriter 2s steps(20) forwards';
+                }, 500);
+
+                // Remove cursor and show second text
+                setTimeout(() => {
+                    this.introText.classList.add('no-cursor');
+                    this.introQuestion.style.animation = 'fadeInUp 0.8s ease forwards';
+                }, 3000);
+
+                // Show main question after delay
+                setTimeout(() => {
+                    this.showMainQuestion();
+                }, 5000);
+            }
+
+            showMainQuestion() {
+                this.introText.style.opacity = '0';
+                this.introQuestion.style.opacity = '0';
+                
+                setTimeout(() => {
+                    this.introText.style.display = 'none';
+                    this.introQuestion.style.display = 'none';
+                    
+                    // Show progress bar
+                    this.progressContainer.style.display = 'block';
+                    this.progressContainer.style.animation = 'fadeInUp 0.8s ease forwards';
+                    
+                    // Show first question
+                    this.mainQuestion.style.display = 'block';
+                    this.mainQuestion.style.animation = 'fadeInUp 1s ease forwards';
+                    this.updateProgress();
+                    
+                    setTimeout(() => {
+                        this.showButtons();
+                    }, 1000);
+                }, 500);
+            }
+
+            showButtons() {
+                this.buttonsContainer.style.display = 'flex';
+                this.buttonsContainer.style.animation = 'fadeInUp 0.8s ease forwards';
+            }
+
+            updateProgress() {
+                const progress = ((this.currentQuestionIndex + 1) / this.questions.length) * 100;
+                this.progressFill.style.width = progress + '%';
+                this.progressText.textContent = `Question ${this.currentQuestionIndex + 1} of ${this.questions.length}`;
+            }
+
+            setupButtonEvents() {
+                this.noBtn.addEventListener('mouseenter', () => {
+                    this.showHoverMessage();
+                });
+
+                this.noBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.handleNoClick();
+                });
+
+                // Add touch support for mobile
+                this.noBtn.addEventListener('touchstart', (e) => {
+                    e.preventDefault();
+                    this.handleNoClick();
+                });
+
+                this.yesBtn.addEventListener('click', () => {
+                    this.handleYesClick();
+                });
+            }
+
+            moveNoButton() {
+                this.noButtonMoveCount++;
+                this.noButtonMoved = true;
+                
+                // Calculate safe boundaries
+                const margin = 50;
+                const buttonWidth = this.noBtn.offsetWidth || 180; // fallback width
+                const buttonHeight = this.noBtn.offsetHeight || 50; // fallback height
+                const maxX = window.innerWidth - buttonWidth - margin;
+                const maxY = window.innerHeight - buttonHeight - margin;
+                
+                const newX = Math.max(margin, Math.random() * maxX);
+                const newY = Math.max(margin, Math.random() * maxY);
+                
+                // Add some fun messages when the button moves
+                const moveMessages = [
+                    "Nope, not happening! 😅",
+                    "Try again! 😏",
+                    "I'm too quick for you! 🏃‍♀️",
+                    "Catch me if you can! 😘",
+                    "Still trying? I admire the persistence! 😉",
+                    "This is actually fun! 🎯",
+                    "You're determined, I'll give you that! 💪"
+                ];
+                
+                if (this.noButtonMoveCount <= moveMessages.length) {
+                    this.showTemporaryMessage(moveMessages[this.noButtonMoveCount - 1]);
+                }
+                
+                // Ensure button stays visible and properly positioned
+                this.noBtn.classList.add('moving');
+                this.noBtn.style.position = 'fixed';
+                this.noBtn.style.left = newX + 'px';
+                this.noBtn.style.top = newY + 'px';
+                this.noBtn.style.transform = 'scale(0.8) rotate(10deg)';
+                this.noBtn.style.zIndex = '1000';
+                this.noBtn.style.display = 'block';
+                this.noBtn.style.visibility = 'visible';
+                this.noBtn.style.opacity = '1';
+                
+                setTimeout(() => {
+                    this.noBtn.style.transform = 'scale(1) rotate(0deg)';
+                }, 200);
+            }
+
+            showHoverMessage() {
+                const randomMessage = this.hoverMessages[Math.floor(Math.random() * this.hoverMessages.length)];
+                this.showEnhancedMessage(randomMessage, false);
+            }
+
+            handleNoClick() {
+                const sadMessage = this.noResponses[Math.min(this.noButtonMoveCount, this.noResponses.length - 1)];
+                this.showEnhancedMessage(sadMessage, true);
+                
+                // Change Yes button text when Nope is clicked
+                if (this.yesBtn.textContent === '✅ Yes') {
+                    this.yesBtn.textContent = '✅ Yes, maybe a little';
+                }
+                
+                // Add heartbreak animation to the button
+                this.noBtn.style.animation = 'heartbreak 0.6s ease';
+                setTimeout(() => {
+                    this.noBtn.style.animation = '';
+                }, 600);
+                
+                this.moveNoButton();
+            }
+
+            showEnhancedMessage(message, isSad = false) {
+                const tempMsg = document.createElement('div');
+                tempMsg.textContent = message;
+                tempMsg.className = `popup-message ${isSad ? 'popup-sad' : ''}`;
+                
+                document.body.appendChild(tempMsg);
+                
+                // Add shake effect for sad messages
+                if (isSad) {
+                    setTimeout(() => {
+                        tempMsg.style.animation += ', shake 0.5s ease';
+                    }, 600);
+                }
+                
+                setTimeout(() => {
+                    tempMsg.style.opacity = '0';
+                    tempMsg.style.transform = 'translateX(-50%) scale(0.8) translateY(-20px)';
+                    setTimeout(() => tempMsg.remove(), 300);
+                }, 5000);
+            }
+
+            showTemporaryMessage(message) {
+                this.showEnhancedMessage(message, false);
+            }
+
+            handleYesClick() {
+                // Show response message briefly
+                this.showTemporaryMessage(this.yesResponses[this.currentQuestionIndex]);
+                
+                this.currentQuestionIndex++;
+                
+                if (this.currentQuestionIndex < this.questions.length) {
+                    // Move to next question
+                    setTimeout(() => {
+                        this.showNextQuestion();
+                    }, 1000);
+                } else {
+                    // All questions answered, show final message
+                    setTimeout(() => {
+                        this.showFinalMessage();
+                    }, 1500);
+                }
+            }
+
+            showNextQuestion() {
+                // Reset No button position completely
+                this.noBtn.classList.remove('moving');
+                this.noBtn.style.position = '';
+                this.noBtn.style.left = '';
+                this.noBtn.style.top = '';
+                this.noBtn.style.transform = '';
+                this.noBtn.style.zIndex = '';
+                this.noBtn.style.display = '';
+                this.noBtn.style.visibility = '';
+                this.noBtn.style.opacity = '';
+                this.noButtonMoveCount = 0;
+                this.noButtonMoved = false;
+                
+                // Reset Yes button text for new question
+                this.yesBtn.textContent = '✅ Yes';
+                
+                // Fade out current question
+                this.mainQuestion.style.opacity = '0';
+                this.buttonsContainer.style.opacity = '0';
+                
+                setTimeout(() => {
+                    // Update question text
+                    this.mainQuestion.textContent = this.questions[this.currentQuestionIndex];
+                    this.updateProgress();
+                    
+                    // Fade in new question
+                    this.mainQuestion.style.opacity = '1';
+                    this.buttonsContainer.style.opacity = '1';
+                    this.mainQuestion.style.animation = 'fadeInUp 0.8s ease forwards';
+                    this.buttonsContainer.style.animation = 'fadeInUp 0.8s ease forwards';
+                }, 500);
+            }
+
+            showFinalMessage() {
+                // Fade out everything
+                this.progressContainer.style.opacity = '0';
+                this.mainQuestion.style.opacity = '0';
+                this.buttonsContainer.style.opacity = '0';
+                
+                setTimeout(() => {
+                    this.progressContainer.style.display = 'none';
+                    this.mainQuestion.style.display = 'none';
+                    this.buttonsContainer.style.display = 'none';
+                    this.finalMessage.innerHTML = `
+                        I knew you liked me all along! 😎<br>
+                        Thanks for being honest... 💕<br>
+                        <small style="font-size: 1.2rem; opacity: 0.8;">Your secret's safe with me 😉</small>
+                    `;
+                    this.finalMessage.style.display = 'block';
+                    this.finalMessage.style.animation = 'fadeInUp 1s ease forwards';
+                    
+                    // Start celebration animation
+                    setTimeout(() => {
+                        this.createCelebration();
+                        // Show WhatsApp button after celebration starts
+                        setTimeout(() => {
+                            this.whatsappContainer.style.display = 'block';
+                            this.whatsappContainer.style.opacity = '1';
+                        }, 1000);
+                    }, 1000);
+                }, 500);
+            }
+
+            createCelebration() {
+                this.createHeartAnimation();
+                this.createConfetti();
+            }
+
+            createHeartAnimation() {
+                const hearts = ['💖', '💕', '💗', '💓', '💝', '😍', '🥰', '😘'];
+                
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.className = 'heart';
+                        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                        heart.style.left = Math.random() * window.innerWidth + 'px';
+                        heart.style.top = window.innerHeight + 'px';
+                        heart.style.animation = 'floatUp 4s ease-out forwards';
+                        heart.style.fontSize = (1 + Math.random()) + 'rem';
+                        
+                        document.body.appendChild(heart);
+                        
+                        setTimeout(() => {
+                            heart.remove();
+                        }, 4000);
+                    }, i * 150);
+                }
+            }
+
+            createConfetti() {
+                const colors = ['#ff9a9e', '#fecfef', '#ffecd2', '#fcb69f', '#ff6b9d', '#c44569'];
+                
+                for (let i = 0; i < 50; i++) {
+                    setTimeout(() => {
+                        const confetti = document.createElement('div');
+                        confetti.className = 'confetti';
+                        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                        confetti.style.left = Math.random() * window.innerWidth + 'px';
+                        confetti.style.top = '-20px';
+                        confetti.style.animation = 'confettiFall 4s ease-out forwards';
+                        confetti.style.width = (5 + Math.random() * 10) + 'px';
+                        confetti.style.height = (5 + Math.random() * 10) + 'px';
+                        
+                        document.body.appendChild(confetti);
+                        
+                        setTimeout(() => {
+                            confetti.remove();
+                        }, 4000);
+                    }, i * 80);
+                }
+            }
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new FlirtyApp();
+        });
+    </script>
+</body>
+</html>
